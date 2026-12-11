@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMR Event Material Report</title>
+  <style>
+    :root {
+      --bg-page: #eef2f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-hover: #0b3961;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --success-border: #a7f3d0;
+      --error-bg: #fef2f2;
+      --error-text: #b91c1c;
+      --error-border: #fecaca;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: linear-gradient(180deg, #e6ecf3 0%, var(--bg-page) 100%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 18px 0;
+      background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marquee-scroll 9s linear infinite;
+      will-change: transform;
+    }
+
+    .page-header:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(100vw);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-dot {
+      width: 8px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Form Grid */
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    select:hover,
+    input[type="text"]:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+      font-size: 12.5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Actions & Buttons */
+    .actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .output-actions {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.22);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.danger-soft {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    button.danger-soft:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    /* Status Alert */
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    /* Preview Area */
+    .preview-wrapper {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-block {
+      width: 100%;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .page-header {
+        padding: 14px 0;
+      }
+      .page-title {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          <span class="brand-icon">EMR</span>
+          <h1 class="page-title">EMR Event Material Report</h1>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-title-group">
+          <span class="section-dot"></span>
+          <h2 class="section-title">Thông tin khai báo</h2>
+        </div>
+      </div>
+
+      <div class="grid-form">
+        <div class="field-group">
+          <label for="typeSelect">Category</label>
+          <select id="typeSelect" onchange="onTypeChange()">
+            <option value="">-- Chọn loại --</option>
+            <option value="Tool">Tool</option>
+            <option value="Hóa chất">Hóa chất</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="refPnSelect">PN tham chiếu</label>
+          <select id="refPnSelect" onchange="onRefPnChange()"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="pnSelect">Part number</label>
+          <select id="pnSelect"></select>
+        </div>
+
+        <!-- Trường S/N và EXP chỉ hiện khi chọn Category là Tool -->
+        <div id="toolSnWrapper" class="field-group hidden">
+          <label for="toolSnInput">S/N</label>
+          <input type="text" id="toolSnInput" placeholder="Nhập số serial Tool" />
+        </div>
+
+        <div id="expWrapper" class="field-group hidden">
+          <label for="expInput">EXP</label>
+          <input type="text" id="expInput" placeholder="dd/mm/yy hoặc dd/mm/yyyy hoặc dd-mmm-yyyy" />
+        </div>
+
+        <!-- Pickslip và SN/BN lấy tự động từ EMR.xlsx cho Hóa chất; chỉ cần nhập Used Qty -->
+        <div id="pickslipWrapper" class="field-group hidden">
+          <label for="pickslipInput">Pickslip No</label>
+          <input type="text" id="pickslipInput" placeholder="Tự động từ EMR.xlsx" />
+        </div>
+
+        <div id="serialBatchWrapper" class="field-group hidden">
+          <label for="serialBatchInput">Serial / Batch No</label>
+          <input type="text" id="serialBatchInput" placeholder="Tự động từ EMR.xlsx" />
+        </div>
+
+        <div id="qtyWrapper" class="field-group">
+          <label for="qtyInput">Used Qty</label>
+          <input type="text" id="qtyInput" placeholder="VD: 1.0" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" onclick="exportEntry()">
+          <span>&#43;</span>
+          <span>Xuất</span>
+        </button>
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-title-group">
+          <span class="section-dot"></span>
+          <h2 class="section-title">Bảng Kết quả</h2>
+        </div>
+        <div class="actions output-actions">
+          <button type="button" class="primary" onclick="copyPreviewArea()">
+            <span>&#128203;</span>
+            <span>Copy</span>
+          </button>
+          <button type="button" class="danger-soft" onclick="resetAll()">
+            <span>&#128465;</span>
+            <span>Xóa</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-wrapper">
+        <div id="outputPreview" class="preview-block"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Dữ liệu nhúng trực tiếp từ sheet EMR của file EMR.xlsx
+    const EMR_DATA = [
+      { "type": "Hóa chất", "refPn": "08ACA1", "pn": "CEE-BEE-280", "desc": "CLEANER", "pickslip": "446534", "snBatch": "25I19MEG" },
+      { "type": "Hóa chất", "refPn": "08AFA1", "pn": "ALGLAS-VISIAL", "desc": "CLEANER", "pickslip": "446115", "snBatch": "26206" },
+      { "type": "Hóa chất", "refPn": "08BBD1", "pn": "TT-I-735", "desc": "CLEANER", "pickslip": "446530", "snBatch": "NH/2695/1926" },
+      { "type": "Hóa chất", "refPn": "08AEB1", "pn": "AMS1630", "desc": "CLEANER", "pickslip": "390857", "snBatch": "3300-16" },
+      { "type": "Hóa chất", "refPn": "08BPA1", "pn": "CITRA-SAFE", "desc": "CLEANER", "pickslip": "445884", "snBatch": "260125" },
+      { "type": "Hóa chất", "refPn": "03FAB1", "pn": "VV-P-236", "desc": "GREASE", "pickslip": "442898", "snBatch": "41524" },
+      { "type": "Hóa chất", "refPn": "08BBB1", "pn": "ARDR0X5503", "desc": "CLEANER", "pickslip": "433232", "snBatch": "TB07202511" },
+      { "type": "Hóa chất", "refPn": "08AKB5", "pn": "B0NDERITE-C-AK4181", "desc": "CLEANER", "pickslip": "251989", "snBatch": "7743463484" },
+      { "type": "Hóa chất", "refPn": "05BAE1", "pn": "L0CTITE242", "desc": "THREADLOCKING ADHESIVE", "pickslip": "442597", "snBatch": "MT62749129" },
+      { "type": "Hóa chất", "refPn": "14TAB1", "pn": "P15-350S-2MX30M", "desc": "AIR FILTER", "pickslip": "435804", "snBatch": "RD1442670" },
+      { "type": "Hóa chất", "refPn": "06CMD9", "pn": "RTV108", "desc": "SEALANT", "pickslip": "445890", "snBatch": "26JWFA144" },
+      { "type": "Hóa chất", "refPn": "06CMD9", "pn": "RTV103", "desc": "SEALANT", "pickslip": "440645", "snBatch": "25NWFA066" },
+      { "type": "Hóa chất", "refPn": "06CMD9", "pn": "RTV102", "desc": "SEALANT", "pickslip": "332602", "snBatch": "C800755-2" },
+      { "type": "Hóa chất", "refPn": "06CMD9", "pn": "RTV732", "desc": "SEALANT", "pickslip": "440590", "snBatch": "H050PAG077" },
+      { "type": "Hóa chất", "refPn": "04JMD9", "pn": "346-57-7708-7-278", "desc": "TOP COAT POLYURETHANE", "pickslip": "431333", "snBatch": "0203" },
+      { "type": "Hóa chất", "refPn": "06LCG9", "pn": "CA1000-6-0Z", "desc": "NON HARDENING", "pickslip": "445935", "snBatch": "71170236-09050066" },
+      { "type": "Hóa chất", "refPn": "05RDA1", "pn": "3M-232-1IN", "desc": "ADHESIVE FILM TAPE", "pickslip": "443328", "snBatch": "20250620" },
+      { "type": "Hóa chất", "refPn": "06BQD1", "pn": "FL00RSIL2-8.15", "desc": "SILICONE SEALANT", "pickslip": "443862", "snBatch": "61558771" },
+      { "type": "Hóa chất", "refPn": "05NCA2", "pn": "KB49-485", "desc": "ADHESIVE TRANSFER TAPE", "pickslip": "427007", "snBatch": "OFBU254524" },
+      { "type": "Hóa chất", "refPn": "05NCA2", "pn": "3M950-20", "desc": "ADHESIVE TRANSFER TAPE", "pickslip": "427008", "snBatch": "1250616" },
+      { "type": "Hóa chất", "refPn": "B00460", "pn": "APC-120-WX", "desc": "CLEANER", "pickslip": "443398", "snBatch": "031226" },
+      { "type": "Hóa chất", "refPn": "B50263", "pn": "TT-I-735", "desc": "CLEANER", "pickslip": "446530", "snBatch": "NH/2695/1926" },
+      { "type": "Hóa chất", "refPn": "A50055", "pn": "EC3532B/A", "desc": "ADHESIVE", "pickslip": "333447", "snBatch": "C813880" },
+      { "type": "Hóa chất", "refPn": "A50055", "pn": "EC3532B/A-40Z", "desc": "ADHESIVE", "pickslip": "439203", "snBatch": "6154T/6062T" },
+      { "type": "Hóa chất", "refPn": "B00316", "pn": "TT-N-95B-TYP1-TYP2", "desc": "SOLVENT-ALIPHATIC NAPHTHA", "pickslip": "399246", "snBatch": "0033191" },
+      { "type": "Hóa chất", "refPn": "D50063", "pn": "KRYT0X240AC", "desc": "GREASE", "pickslip": "445932", "snBatch": "GDW81" },
+      { "type": "Hóa chất", "refPn": "B00083", "pn": "TT-N-95B-TYP1-TYP2", "desc": "SOLVENT-ALIPHATIC NAPHTHA", "pickslip": "399246", "snBatch": "0033191" },
+      { "type": "Hóa chất", "refPn": "A50414", "pn": "RTV108", "desc": "SEALANT", "pickslip": "445890", "snBatch": "26JWFA144" },
+      { "type": "Hóa chất", "refPn": "D50276", "pn": "CRC5-56", "desc": "LUBRICANT", "pickslip": "445760", "snBatch": "100007672" },
+      { "type": "Hóa chất", "refPn": "B50201", "pn": "TT-I-735", "desc": "CLEANER", "pickslip": "446530", "snBatch": "NH/2695/1926" },
+      { "type": "Hóa chất", "refPn": "A50047", "pn": "RTV3145-CLEAR", "desc": "SEALANT", "pickslip": "444284", "snBatch": "Q31009" },
+      { "type": "Hóa chất", "refPn": "D00189", "pn": "M0LYK0TE-111", "desc": "LUBRICANT", "pickslip": "443898", "snBatch": "H053P7F020" },
+      { "type": "Hóa chất", "refPn": "", "pn": "JMS0906-4C", "desc": "SEALANT", "pickslip": "437198", "snBatch": "RNWIN8052668098" },
+      { "type": "Hóa chất", "refPn": "", "pn": "JMS0906-4A", "desc": "SEALANT", "pickslip": "425917", "snBatch": "RNWINA052673169" },
+      { "type": "Hóa chất", "refPn": "", "pn": "JMS0906-3C", "desc": "SEALANT", "pickslip": "405378", "snBatch": "RNWIN2192652825" },
+      { "type": "Hóa chất", "refPn": "", "pn": "H0NEY-BEE-60", "desc": "CLEANER", "pickslip": "446162", "snBatch": "26C07MEG" },
+      { "type": "Tool", "refPn": "", "pn": "QD1R50", "desc": "TORQUE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "QD1R50A", "desc": "TORQUE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "QD1R200", "desc": "TORQUE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "QD1R200A", "desc": "TORQUE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "T060040-VAE", "desc": "ASSEMBLY TOOL", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "SPL-14424", "pn": "ST1876EA-1", "desc": "STANDARD TOOL", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "HI98509", "desc": "THERMOMETER", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "DIW-15", "desc": "TORQUE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "DS-682", "desc": "DIGITAL SCALE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "", "pn": "BEST-30B", "desc": "DIGITAL SCALE", "pickslip": "", "snBatch": "" },
+      { "type": "Tool", "refPn": "SPL-1946", "pn": "A38007-9", "desc": "PLUG -VACUUM WASTE SYSTEM", "pickslip": "", "snBatch": "" }
+    ];
+
+    const MONTHS_MAP = {
+      JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5,
+      JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11
+    };
+
+    let chemEntries = [];
+    let toolEntries = [];
+    let currentExportHtml = "";
+
+    function compareAlphaNumeric(a, b) {
+      const sa = String(a ?? "").trim().toUpperCase();
+      const sb = String(b ?? "").trim().toUpperCase();
+      if (sa < sb) return -1;
+      if (sa > sb) return 1;
+      return 0;
+    }
+
+    function getAllEmrItems() {
+      return EMR_DATA;
+    }
+
+    function findMatchedChemRecord(refVal, pnVal) {
+      const chemItems = EMR_DATA.filter(x => x.type.toLowerCase() === "hóa chất" && x.pn === pnVal);
+      if (chemItems.length === 0) return null;
+
+      if (refVal && refVal !== "__NONE__") {
+        const exact = chemItems.find(x => x.refPn === refVal);
+        if (exact) return exact;
+      } else if (refVal === "__NONE__") {
+        const noRef = chemItems.find(x => !x.refPn);
+        if (noRef) return noRef;
+      }
+
+      return chemItems[0];
+    }
+
+    function renderEmptyStateIfNeeded() {
+      if (!currentExportHtml.trim()) {
+        document.getElementById("outputPreview").innerHTML = `
+          <div class="empty-state">
+            <strong>Chưa có mục nào được xuất</strong>
+            Chọn thông tin ở phía trên và bấm <em>Xuất</em> để tạo bảng kết quả.
+          </div>
+        `;
+      }
+    }
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function parseAndValidateExp(rawExp) {
+      const val = String(rawExp ?? "").trim();
+      if (!val) {
+        return { ok: false, error: "Vui lòng nhập đầy đủ: EXP." };
+      }
+
+      let day, monthIndex, year, formattedValue;
+
+      let m = val.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+      if (m) {
+        day = parseInt(m[1], 10);
+        const monthNum = parseInt(m[2], 10);
+        if (monthNum < 1 || monthNum > 12) {
+          return { ok: false, error: "EXP sai định dạng. Hỗ trợ: dd/mm/yy, dd/mm/yyyy, dd-mmm-yyyy, dd-mmm-yy." };
+        }
+        monthIndex = monthNum - 1;
+        const yrRaw = parseInt(m[3], 10);
+        year = m[3].length === 2 ? (yrRaw >= 70 ? 1900 + yrRaw : 2000 + yrRaw) : yrRaw;
+        formattedValue = `${pad2(day)}/${pad2(monthNum)}/${m[3]}`;
+      } else {
+        m = val.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2}|\d{4})$/);
+        if (!m) {
+          return { ok: false, error: "EXP sai định dạng. Hỗ trợ: dd/mm/yy, dd/mm/yyyy, dd-mmm-yyyy, dd-mmm-yy." };
+        }
+        day = parseInt(m[1], 10);
+        const monKey = m[2].toUpperCase();
+        if (!(monKey in MONTHS_MAP)) {
+          return { ok: false, error: "EXP sai định dạng tháng. Hỗ trợ: dd/mm/yy, dd/mm/yyyy, dd-mmm-yyyy, dd-mmm-yy." };
+        }
+        monthIndex = MONTHS_MAP[monKey];
+        const yrRaw = parseInt(m[3], 10);
+        year = m[3].length === 2 ? (yrRaw >= 70 ? 1900 + yrRaw : 2000 + yrRaw) : yrRaw;
+        formattedValue = `${pad2(day)}-${monKey}-${m[3]}`;
+      }
+
+      const expDate = new Date(year, monthIndex, day);
+      if (
+        expDate.getFullYear() !== year ||
+        expDate.getMonth() !== monthIndex ||
+        expDate.getDate() !== day
+      ) {
+        return { ok: false, error: "Ngày EXP không tồn tại, vui lòng nhập lại chính xác." };
+      }
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (expDate < today) {
+        return { ok: false, error: "Tool hết hạn" };
+      }
+
+      return { ok: true, value: formattedValue };
+    }
+
+    function updateFieldsByType() {
+      const typeVal = document.getElementById("typeSelect").value;
+      const isTool = typeVal === "Tool";
+
+      document.getElementById("toolSnWrapper").classList.toggle("hidden", !isTool);
+      document.getElementById("expWrapper").classList.toggle("hidden", !isTool);
+
+      // Khi chọn Hóa chất, không cần điền Pickslip và SN/BN vì đã có trong EMR.xlsx
+      document.getElementById("pickslipWrapper").classList.add("hidden");
+      document.getElementById("serialBatchWrapper").classList.add("hidden");
+      document.getElementById("qtyWrapper").classList.toggle("hidden", isTool);
+
+      document.getElementById("pickslipInput").value = "";
+      document.getElementById("serialBatchInput").value = "";
+
+      if (isTool) {
+        document.getElementById("qtyInput").value = "";
+      } else {
+        document.getElementById("toolSnInput").value = "";
+        document.getElementById("expInput").value = "";
+      }
+    }
+
+    function getFilteredItems(refVal) {
+      const typeVal = document.getElementById("typeSelect").value;
+      let items = getAllEmrItems().filter(
+        x => !typeVal || x.type.toLowerCase() === typeVal.toLowerCase()
+      );
+      if (refVal === "__NONE__") {
+        items = items.filter(x => !x.refPn);
+      } else if (refVal) {
+        items = items.filter(x => x.refPn === refVal);
+      }
+      return items;
+    }
+
+    function populatePartNumbers(items) {
+      const pnSelect = document.getElementById("pnSelect");
+      const uniqueMap = new Map();
+      for (const item of items) {
+        if (item.pn && !uniqueMap.has(item.pn)) {
+          uniqueMap.set(item.pn, item.desc || "");
+        }
+      }
+      const sortedEntries = Array.from(uniqueMap.entries()).sort((a, b) =>
+        compareAlphaNumeric(a[0], b[0])
+      );
+      pnSelect.innerHTML =
+        `<option value="">-- Chọn Part number --</option>` +
+        sortedEntries
+          .map(([pn, desc]) => `<option value="${esc(pn)}" data-desc="${esc(desc)}">${esc(pn)}</option>`)
+          .join("");
+    }
+
+    function onTypeChange() {
+      updateFieldsByType();
+      const typeVal = document.getElementById("typeSelect").value;
+      const items = getAllEmrItems().filter(
+        x => !typeVal || x.type.toLowerCase() === typeVal.toLowerCase()
+      );
+
+      const refSelect = document.getElementById("refPnSelect");
+      const uniqueRefs = [...new Set(items.map(x => x.refPn).filter(Boolean))].sort(compareAlphaNumeric);
+
+      let refOptions = `<option value="">-- Tất cả / Không có PN tham chiếu --</option>`;
+      if (uniqueRefs.length > 0) {
+        refOptions =
+          `<option value="">-- Chọn PN tham chiếu --</option>` +
+          uniqueRefs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("") +
+          `<option value="__NONE__">(Không có PN tham chiếu)</option>`;
+      }
+      refSelect.innerHTML = refOptions;
+      onRefPnChange();
+    }
+
+    function onRefPnChange() {
+      const refVal = document.getElementById("refPnSelect").value;
+      populatePartNumbers(getFilteredItems(refVal));
+    }
+
+    function exportEntry() {
+      const typeVal = document.getElementById("typeSelect").value;
+      const refVal = document.getElementById("refPnSelect").value;
+      const pnSelect = document.getElementById("pnSelect");
+      const pnVal = pnSelect.value.trim();
+      const opt = pnSelect.options[pnSelect.selectedIndex];
+      const descVal = (opt ? (opt.getAttribute("data-desc") || "") : "").trim();
+
+      if (!typeVal) {
+        setStatus("Vui lòng nhập đầy đủ: chọn Category (Tool / Hóa chất).", true);
+        return;
+      }
+      if (!pnVal) {
+        setStatus("Vui lòng nhập đầy đủ: chọn Part number.", true);
+        return;
+      }
+
+      if (typeVal === "Hóa chất") {
+        const qtyVal = document.getElementById("qtyInput").value.trim();
+        if (!qtyVal) {
+          setStatus("Vui lòng nhập đầy đủ thông tin còn thiếu: Used Qty.", true);
+          return;
+        }
+
+        const matched = findMatchedChemRecord(refVal, pnVal);
+        const pickslipVal = matched ? (matched.pickslip || "") : "";
+        const snBatchVal = matched ? (matched.snBatch || "") : "";
+
+        chemEntries.push({
+          pn: pnVal,
+          desc: descVal || (matched ? matched.desc || "" : ""),
+          qty: qtyVal,
+          pickslip: pickslipVal,
+          snBatch: snBatchVal
+        });
+      } else {
+        const snVal = document.getElementById("toolSnInput").value.trim();
+        const rawExp = document.getElementById("expInput").value.trim();
+
+        if (!snVal) {
+          setStatus("Vui lòng nhập đầy đủ thông tin còn thiếu: S/N.", true);
+          return;
+        }
+
+        const expCheck = parseAndValidateExp(rawExp);
+        if (!expCheck.ok) {
+          setStatus(expCheck.error, true);
+          return;
+        }
+
+        toolEntries.push({
+          desc: descVal,
+          pn: pnVal,
+          sn: snVal,
+          exp: expCheck.value
+        });
+      }
+
+      setStatus("", false);
+      renderOutputTables();
+      clearInputsAfterExport();
+      copyPreviewArea(false);
+    }
+
+    function cellStyle(isBold = false) {
+      return `border:1px solid #333;padding:4px 8px;text-align:center;white-space:nowrap;background-color:#ffffff;background:transparent;color:#000000;${isBold ? "font-weight:bold;" : ""}`;
+    }
+
+    function buildCleanTablesHtml() {
+      let htmlParts = [];
+
+      if (chemEntries.length > 0) {
+        const chemRows = chemEntries
+          .map(e => `
+            <tr style="background-color:#ffffff;background:transparent;">
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.pn)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.desc)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.qty)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.pickslip)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.snBatch)}</td>
+            </tr>
+          `)
+          .join("");
+
+        htmlParts.push(
+          `<p align="center" style="text-align:center;font-weight:bold;font-family:Arial,sans-serif;font-size:12px;margin:0 auto 4px auto;background-color:#ffffff;background:transparent;color:#000000;">MATERIAL USED</p>` +
+          `<table align="center" border="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" style="border-collapse:collapse;margin:0 auto;font-family:Arial,sans-serif;font-size:12px;background-color:#ffffff;background:transparent;">` +
+          `<thead style="background-color:#ffffff;background:transparent;"><tr style="background-color:#ffffff;background:transparent;">` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">PART NUMBER</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">DESCRIPTION</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">QTY</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">PICKSLIP</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">SN/BATCH NO</th>` +
+          `</tr></thead>` +
+          `<tbody style="background-color:#ffffff;background:transparent;">${chemRows}</tbody>` +
+          `</table>`
+        );
+      }
+
+      if (toolEntries.length > 0) {
+        const toolRows = toolEntries
+          .map(e => `
+            <tr style="background-color:#ffffff;background:transparent;">
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.desc)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.pn)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.sn)}</td>
+              <td align="center" bgcolor="#ffffff" style="${cellStyle(false)}">${escUpper(e.exp)}</td>
+            </tr>
+          `)
+          .join("");
+
+        htmlParts.push(
+          `<p align="center" style="text-align:center;font-weight:bold;font-family:Arial,sans-serif;font-size:12px;margin:0 auto 4px auto;background-color:#ffffff;background:transparent;color:#000000;">TOOLS AND EQUIPMENT USED</p>` +
+          `<table align="center" border="1" cellspacing="0" cellpadding="4" bgcolor="#ffffff" style="border-collapse:collapse;margin:0 auto;font-family:Arial,sans-serif;font-size:12px;background-color:#ffffff;background:transparent;">` +
+          `<thead style="background-color:#ffffff;background:transparent;"><tr style="background-color:#ffffff;background:transparent;">` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">DESCRIPTION</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">PART NUMBER</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">S/N</th>` +
+          `<th align="center" bgcolor="#ffffff" style="${cellStyle(true)}">EXP</th>` +
+          `</tr></thead>` +
+          `<tbody style="background-color:#ffffff;background:transparent;">${toolRows}</tbody>` +
+          `</table>`
+        );
+      }
+
+      return htmlParts.join("<br/>");
+    }
+
+    function renderOutputTables() {
+      currentExportHtml = buildCleanTablesHtml();
+      if (currentExportHtml.trim()) {
+        document.getElementById("outputPreview").innerHTML = currentExportHtml;
+      } else {
+        renderEmptyStateIfNeeded();
+      }
+    }
+
+    function fallbackExecCommandCopy(htmlString) {
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = htmlString;
+      tempDiv.style.position = "fixed";
+      tempDiv.style.left = "-9999px";
+      tempDiv.style.top = "0";
+      tempDiv.style.backgroundColor = "#ffffff";
+      document.body.appendChild(tempDiv);
+
+      const range = document.createRange();
+      range.selectNodeContents(tempDiv);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try {
+        document.execCommand("copy");
+      } finally {
+        sel.removeAllRanges();
+        document.body.removeChild(tempDiv);
+      }
+    }
+
+    async function copyPreviewArea(showStatusMsg = true) {
+      if (!currentExportHtml.trim()) {
+        setStatus("Chưa có dữ liệu bảng nào để copy.", true);
+        return;
+      }
+
+      const tempPlain = document.createElement("div");
+      tempPlain.innerHTML = currentExportHtml;
+      const plainText = tempPlain.innerText.trim();
+
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const item = new ClipboardItem({
+            "text/html": new Blob([currentExportHtml], { type: "text/html" }),
+            "text/plain": new Blob([plainText], { type: "text/plain" })
+          });
+          await navigator.clipboard.write([item]);
+        } else {
+          fallbackExecCommandCopy(currentExportHtml);
+        }
+      } catch (err) {
+        fallbackExecCommandCopy(currentExportHtml);
+      }
+
+      if (showStatusMsg) {
+        setStatus("Đã copy bảng vào clipboard.", false);
+      }
+    }
+
+    function clearInputsAfterExport() {
+      document.getElementById("toolSnInput").value = "";
+      document.getElementById("expInput").value = "";
+      document.getElementById("pickslipInput").value = "";
+      document.getElementById("serialBatchInput").value = "";
+      document.getElementById("qtyInput").value = "";
+    }
+
+    function resetAll() {
+      chemEntries = [];
+      toolEntries = [];
+      currentExportHtml = "";
+      renderEmptyStateIfNeeded();
+      setStatus("", false);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escUpper(str) {
+      return esc(String(str ?? "").toUpperCase());
+    }
+
+    updateFieldsByType();
+    document.getElementById("refPnSelect").innerHTML = `<option value="">-- Chọn loại trước --</option>`;
+    populatePartNumbers(getFilteredItems(""));
+    renderEmptyStateIfNeeded();
+  </script>
+</body>
+</html>
