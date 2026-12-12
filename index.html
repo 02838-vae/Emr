@@ -650,9 +650,7 @@
       let items = getAllEmrItems().filter(
         x => !typeVal || x.type.toLowerCase() === typeVal.toLowerCase()
       );
-      if (refVal === "__NONE__") {
-        items = items.filter(x => !x.refPn);
-      } else if (refVal) {
+      if (refVal && refVal !== "__NONE__") {
         items = items.filter(x => x.refPn === refVal);
       }
       return items;
