@@ -1583,9 +1583,9 @@
           <div class="mel-setting-field">
             <label class="mel-setting-label" for="melDateFormatSelect">Định dạng ngày</label>
             <select id="melDateFormatSelect" class="mel-dark-select">
-              <option value="M/D/YYYY" selected>M/D/YYYY (VD: 12/13/2026)</option>
+              <option value="M/D/YYYY">M/D/YYYY (VD: 12/13/2026)</option>
               <option value="MM/DD/YYYY">MM/DD/YYYY (VD: 12/13/2026)</option>
-              <option value="DD/MM/YYYY">DD/MM/YYYY (VD: 13/12/2026)</option>
+              <option value="DD/MM/YYYY" selected>DD/MM/YYYY (VD: 13/12/2026)</option>
               <option value="DD-MMM-YYYY">DD-MMM-YYYY (VD: 13-DEC-2026)</option>
             </select>
           </div>
@@ -2060,7 +2060,7 @@
       let toastTimeout = null;
 
       let settings = {
-        format: "M/D/YYYY",
+        format: "DD/MM/YYYY",
         daysA: 1,
         daysB: 3,
         daysC: 10,
@@ -2260,12 +2260,12 @@
       });
 
       restoreDefaultBtn.addEventListener("click", () => {
-        dateFormatSelect.value = "M/D/YYYY";
+        dateFormatSelect.value = "DD/MM/YYYY";
         daysInputA.value = "1";
         daysInputB.value = "3";
         daysInputC.value = "10";
         daysInputD.value = "120";
-        settings = { format: "M/D/YYYY", daysA: 1, daysB: 3, daysC: 10, daysD: 120 };
+        settings = { format: "DD/MM/YYYY", daysA: 1, daysB: 3, daysC: 10, daysD: 120 };
         updateMelDisplay();
         showMelToast("Đã khôi phục mặc định (+1, +3, +10, +120)");
       });
@@ -2279,7 +2279,7 @@
        PHẦN 3: LOGIC ỨNG DỤNG EMR EVENT MATERIAL REPORT
        ===================================================================== */
     const EMR_DATA = [
-      { "type": "Hóa chất", "refPn": "08ACA1", "pn": "CEE-BEE-280", "desc": "CLEANER", "pickslip": "448004", "snBatch": "26C08MEG", "exp": "18/03/2028" },
+      { "type": "Hóa chất", "refPn": "08ACA1", "pn": "CEE-BEE-280", "desc": "CLEANER", "pickslip": "448004", "snBatch": "26C08MEG", "exp": "18/03/2026" },
       { "type": "Hóa chất", "refPn": "08AFA1", "pn": "ALGLAS-VISIAL", "desc": "CLEANER", "pickslip": "447832", "snBatch": "26206", "exp": "01/08/2029" },
       { "type": "Hóa chất", "refPn": "08BBD1", "pn": "TT-I-735", "desc": "CLEANER", "pickslip": "448713", "snBatch": "NH/2695/1926", "exp": "15/07/2029" },
       { "type": "Hóa chất", "refPn": "08AEB1", "pn": "AMS1630", "desc": "CLEANER", "pickslip": "390857", "snBatch": "3300-16", "exp": "30/06/2028" },
